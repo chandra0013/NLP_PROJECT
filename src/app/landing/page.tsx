@@ -20,19 +20,13 @@ export default function LandingPage() {
         <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50 z-10"></div>
       </div>
       
-      <header className="relative z-20 flex items-center justify-center p-4 sm:p-6 w-full">
-        <h1 className="text-3xl font-bold tracking-tight text-white font-headline">
-          AirScribe
-        </h1>
-      </header>
-
       <main className="relative z-20 flex flex-col items-center justify-center flex-grow text-center text-white p-4">
         <div className="max-w-3xl">
-          <h2 className="text-5xl font-bold md:text-7xl font-headline">
-            Advanced CVR Analysis & Management
-          </h2>
+          <h1 className="text-5xl font-bold md:text-7xl font-headline">
+            AirScribe
+          </h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground">
-            Real-time monitoring, AI-powered incident detection, and comprehensive reporting for modern aviation safety.
+            Comprehensive reporting for modern aviation safety.
           </p>
           <div className="mt-8">
             <Link href="/dashboard">
