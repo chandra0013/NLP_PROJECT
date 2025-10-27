@@ -11,9 +11,8 @@ export default function LandingPage() {
         <Image
             src="https://ik.imagekit.io/fwqphsval/istockphoto-1198216786-612x612.jpg?updatedAt=1761541582126"
             alt="Background"
-            layout="fill"
-            objectFit="cover"
-            className="z-0"
+            fill
+            className="z-0 object-cover"
         />
         <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50 z-10"></div>
       </div>
@@ -23,7 +22,7 @@ export default function LandingPage() {
           <h1 className="text-5xl font-bold md:text-7xl font-headline">
             AirScribe
           </h1>
-          <p className="mt-4 text-lg md:text-xl text-muted-foreground">
+          <p className="mt-4 text-lg md:text-xl text-white/70">
             Comprehensive reporting for modern aviation safety.
           </p>
           <div className="mt-8">
