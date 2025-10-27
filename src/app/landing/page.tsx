@@ -17,9 +17,9 @@ export default function LandingPage() {
         <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50 z-10"></div>
       </div>
       
-      <main className="relative z-20 flex flex-col items-start justify-end flex-grow text-left text-white p-8 md:p-12">
+      <main className="relative z-20 flex flex-col items-start justify-center flex-grow text-left text-white p-8 md:p-12">
         <div className="max-w-xl">
-          <h1 className="text-5xl font-bold md:text-7xl font-headline">
+          <h1 className="text-6xl font-bold md:text-8xl font-headline">
             AirScribe
           </h1>
           <p className="mt-4 text-lg md:text-xl text-white/70">
