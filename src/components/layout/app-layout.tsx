@@ -6,13 +6,14 @@ import { Button } from '../ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Bell, LogOut, Settings } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import Link from 'next/link';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <div className="flex items-center gap-2">
+        <Link href="/landing" className='flex items-center gap-2'>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -31,7 +32,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <path d="M12 21L12 21" />
             </svg>
             <h1 className="text-xl font-semibold font-headline text-primary">AirScribe</h1>
-          </div>
+        </Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarNav />
