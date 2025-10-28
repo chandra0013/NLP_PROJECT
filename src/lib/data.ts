@@ -49,66 +49,77 @@ export const mockDenoiseAudioPairs: DenoiseAudioPair[] = [
     id: 'denoise_0',
     title: 'Audio Segment 0',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_0_seg_0.wav?updatedAt=1761624074165',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_0_seg_0.wav?updatedAt=1761624028495'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_0_seg_0.wav?updatedAt=1761624028495',
+    transcript: 'SIERRA DELTA MIKE'
   },
   {
     id: 'denoise_1',
     title: 'Audio Segment 1',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_1_seg_0.wav?updatedAt=1761624076527',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_1_seg_0.wav?updatedAt=1761624043449'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_1_seg_0.wav?updatedAt=1761624043449',
+    transcript: 'ONE TWO SEVEN ONE TWO FIVE GOOD BYE LUFTHANSA NINER ALPHA FOXTROT'
   },
   {
     id: 'denoise_2',
     title: 'Audio Segment 2',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_2_seg_0.wav?updatedAt=1761624076551',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_2_seg_0.wav?updatedAt=1761624046690'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_2_seg_0.wav?updatedAt=1761624046690',
+    transcript: 'CSA ZERO TWO FIVE HEADING THREE ONE FIVE DESCEND FLIGHT LEVEL NINER ZERO'
   },
   {
     id: 'denoise_3',
     title: 'Audio Segment 3',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_3_seg_0.wav?updatedAt=1761624076167',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_3_seg_0.wav?updatedAt=1761624045209'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_3_seg_0.wav?updatedAt=1761624045209',
+    transcript: 'TWINSTAR EIGHT EIGHT SEVEN DESCEND FOUR THOUSAND FEET CLEARED ILS APPROACH RUNWAY THREE ONE REPORT WHEN ESTABLISHED'
   },
   {
     id: 'denoise_4',
     title: 'Audio Segment 4',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_4_seg_0.wav?updatedAt=1761624076626',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_4_seg_0.wav?updatedAt=1761624046760'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_4_seg_0.wav?updatedAt=1761624046760',
+    transcript: 'ARE CLEARED TO LAND RUNWAY TWO FOUR CSA ONE DELTA ZULU'
   },
   {
     id: 'denoise_5',
     title: 'Audio Segment 5',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_5_seg_0.wav?updatedAt=1761624076153',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_5_seg_0.wav?updatedAt=1761624042386'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_5_seg_0.wav?updatedAt=1761624042386',
+    transcript: 'ONE TWO SEVEN ONE TWO FIVE CSA SEVEN'
   },
   {
     id: 'denoise_6',
     title: 'Audio Segment 6',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_6_seg_0.wav?updatedAt=1761624076539',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_6_seg_0.wav?updatedAt=1761624045390'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_6_seg_0.wav?updatedAt=1761624045390',
+    transcript: 'LUFTHANSA NINER ALPHA HOTEL CLIMB TO FLIGHT LEVEL THREE FOUR ZERO'
   },
   {
     id: 'denoise_7',
     title: 'Audio Segment 7',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_7_seg_0.wav?updatedAt=1761624076797',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_7_seg_0.wav?updatedAt=1761624047161'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_7_seg_0.wav?updatedAt=1761624047161',
+    transcript: 'LUFTHANSA NINER JULIETT CHARLIE TRAFFIC INFORMATION HELICOPTER JUST LANDING ON HELIPORT'
   },
   {
     id: 'denoise_8',
     title: 'Audio Segment 8',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_8_seg_0.wav?updatedAt=1761624075659',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_8_seg_0.wav?updatedAt=1761624027225'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_8_seg_0.wav?updatedAt=1761624027225',
+    transcript: 'RUNWAY ONE THREE HELLO AUSTRIAN SEVEN'
   },
   {
     id: 'denoise_9',
     title: 'Audio Segment 9',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_9_seg_0.wav?updatedAt=1761624075491',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_9_seg_0.wav?updatedAt=1761624022377'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_9_seg_0.wav?updatedAt=1761624022377',
+    transcript: 'PRESENT HEADING'
   },
   {
     id: 'denoise_10',
     title: 'Audio Segment 10',
     noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_10_seg_0.wav?updatedAt=1761624076003',
-    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_10_seg_0.wav?updatedAt=1761624044528'
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_10_seg_0.wav?updatedAt=1761624044528',
+    transcript: 'DESCENDING LEVEL SEVEN ZERO CSA SEVEN THREE TWO THREE'
   },
 ];

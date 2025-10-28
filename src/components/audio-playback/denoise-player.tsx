@@ -2,11 +2,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { type DenoiseAudioPair } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, Loader2, ListMusic, AudioWaveform, Rewind, Forward } from 'lucide-react';
+import { Play, Pause, Loader2, ListMusic, AudioWaveform, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '../ui/badge';
+import { Separator } from '../ui/separator';
 
 type PlayerState = {
   isPlaying: boolean;
@@ -16,7 +17,12 @@ type PlayerState = {
   isLoading: boolean;
 };
 
-const initialState: PlayerState = {
+type TranscriptState = {
+    text: string;
+    isLoading: boolean;
+}
+
+const initialPlayerState: PlayerState = {
   isPlaying: false,
   type: null,
   progress: 0,
@@ -24,16 +30,23 @@ const initialState: PlayerState = {
   isLoading: false,
 };
 
+const initialTranscriptState: TranscriptState = {
+    text: '',
+    isLoading: false,
+};
+
 export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }) {
   const [activePairIndex, setActivePairIndex] = useState(0);
-  const [playerState, setPlayerState] = useState<PlayerState>(initialState);
+  const [playerState, setPlayerState] = useState<PlayerState>(initialPlayerState);
+  const [transcriptState, setTranscriptState] = useState<TranscriptState>(initialTranscriptState);
   const audioRef = useRef<HTMLAudioElement>(null);
   
   const activePair = audioPairs[activePairIndex];
 
-  // Reset and pause when the selected audio pair changes
+  // Reset states when the selected audio pair changes
   useEffect(() => {
-    setPlayerState(initialState);
+    setPlayerState(initialPlayerState);
+    setTranscriptState(initialTranscriptState);
     if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current.src = '';
@@ -55,7 +68,7 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
     
     // If switching to a different audio type, load it.
     if (audioRef.current.src !== url) {
-        setPlayerState(prev => ({ ...prev, isLoading: true, isPlaying: false }));
+        setPlayerState(prev => ({ ...prev, isLoading: true, isPlaying: false, type }));
         audioRef.current.src = url;
         audioRef.current.load();
     } else {
@@ -65,6 +78,14 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
     }
   };
 
+  const handleTranscribe = () => {
+    setTranscriptState({ text: '', isLoading: true });
+    // Simulate transcription delay
+    setTimeout(() => {
+        setTranscriptState({ text: activePair.transcript, isLoading: false });
+    }, 1500);
+  }
+
   const handleCanPlay = () => {
     if (audioRef.current) {
         audioRef.current.play().catch(console.error);
@@ -72,7 +93,6 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
             ...prev, 
             isLoading: false, 
             isPlaying: true, 
-            type: audioRef.current?.src === activePair.noisyUrl ? 'noisy' : 'clean'
         }));
     }
   };
@@ -115,11 +135,13 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
         onEnded={handleEnded}
       />
       <Card className="md:col-span-1">
-        <CardContent className="p-4">
-          <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
-            <ListMusic className="w-5 h-5" /> Audio Segments
-          </h3>
-          <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+                <ListMusic className="w-5 h-5" /> Audio Segments
+            </CardTitle>
+        </CardHeader>
+        <CardContent className="p-4 pt-0">
+          <div className="space-y-2 max-h-[70vh] overflow-y-auto">
             {audioPairs.map((pair, index) => (
               <button
                 key={pair.id}
@@ -135,7 +157,7 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
           </div>
         </CardContent>
       </Card>
-      <div className="md:col-span-2">
+      <div className="md:col-span-2 space-y-6">
         <Card>
           <div className="flex flex-col items-center justify-center p-8 text-center bg-muted/30 rounded-t-lg">
             <div className="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center mb-4">
@@ -155,7 +177,7 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
 
             <div className="grid grid-cols-2 gap-4">
               {/* Noisy Player */}
-              <Button onClick={() => handlePlay('noisy')} disabled={playerState.isLoading && playerState.type !== 'noisy'}>
+              <Button onClick={() => handlePlay('noisy')} disabled={playerState.isLoading && playerState.type === 'clean'}>
                 {playerState.isLoading && playerState.type === 'noisy' ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : playerState.isPlaying && playerState.type === 'noisy' ? (
@@ -167,7 +189,7 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
               </Button>
 
               {/* Clean Player */}
-              <Button onClick={() => handlePlay('clean')} disabled={playerState.isLoading && playerState.type !== 'clean'}>
+              <Button onClick={() => handlePlay('clean')} disabled={playerState.isLoading && playerState.type === 'noisy'}>
                  {playerState.isLoading && playerState.type === 'clean' ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : playerState.isPlaying && playerState.type === 'clean' ? (
@@ -183,6 +205,32 @@ export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }
             </div>
           </CardContent>
         </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Transcription</CardTitle>
+            </CardHeader>
+            <CardContent>
+                {transcriptState.isLoading ? (
+                     <div className="flex items-center justify-center h-24">
+                        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                    </div>
+                ) : transcriptState.text ? (
+                    <div className="p-4 rounded-md bg-muted/50 font-code text-sm text-foreground">
+                        {transcriptState.text}
+                    </div>
+                ) : (
+                    <div className="flex items-center justify-center h-24 border-2 border-dashed rounded-lg">
+                        <p className="text-sm text-muted-foreground">Click the button to generate a transcript.</p>
+                    </div>
+                )}
+                <Button onClick={handleTranscribe} className="w-full mt-4" disabled={transcriptState.isLoading}>
+                    <FileText className="mr-2"/>
+                    Transcribe Audio
+                </Button>
+            </CardContent>
+        </Card>
+
       </div>
     </div>
   );

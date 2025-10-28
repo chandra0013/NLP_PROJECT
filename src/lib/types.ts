@@ -50,4 +50,5 @@ export type DenoiseAudioPair = {
   title: string;
   noisyUrl: string;
   cleanUrl: string;
+  transcript: string;
 };
