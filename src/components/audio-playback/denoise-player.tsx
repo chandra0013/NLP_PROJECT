@@ -2,111 +2,187 @@
 import { useState, useRef, useEffect } from 'react';
 import { type DenoiseAudioPair } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Play, Loader2, ListMusic, AudioWaveform } from 'lucide-react';
+import { Play, Pause, Loader2, ListMusic, AudioWaveform, Rewind, Forward } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Card } from '../ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Slider } from '@/components/ui/slider';
+import { Badge } from '../ui/badge';
 
-function AudioRow({
-  pair,
-  isPlaying,
-  isLoading,
-  onPlay,
-}: {
-  pair: DenoiseAudioPair;
+type PlayerState = {
   isPlaying: boolean;
+  type: 'noisy' | 'clean' | null;
+  progress: number;
+  duration: number;
   isLoading: boolean;
-  onPlay: () => void;
-}) {
-  const handleProcess = () => {
-    onPlay();
-  };
+};
 
-  return (
-    <div
-      className={cn(
-        'flex items-center justify-between p-3 rounded-lg transition-colors',
-        isPlaying ? 'bg-primary/20' : 'hover:bg-muted'
-      )}
-    >
-      <div className="flex items-center gap-4">
-        <AudioWaveform className="w-5 h-5 text-muted-foreground" />
-        <div>
-          <p className="font-semibold">{pair.title}</p>
-          <p className="text-xs text-muted-foreground">Noisy Input Audio</p>
-        </div>
-      </div>
-      <Button
-        onClick={handleProcess}
-        disabled={isLoading}
-        variant={isPlaying ? 'secondary' : 'default'}
-        size="sm"
-      >
-        {isLoading ? (
-          <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Denoising...
-          </>
-        ) : isPlaying ? (
-          'Playing...'
-        ) : (
-          'Start Denoising'
-        )}
-      </Button>
-    </div>
-  );
-}
+const initialState: PlayerState = {
+  isPlaying: false,
+  type: null,
+  progress: 0,
+  duration: 0,
+  isLoading: false,
+};
 
 export function DenoisePlayer({ audioPairs }: { audioPairs: DenoiseAudioPair[] }) {
-  const [activePairId, setActivePairId] = useState<string | null>(null);
-  const [loadingPairId, setLoadingPairId] = useState<string | null>(null);
+  const [activePairIndex, setActivePairIndex] = useState(0);
+  const [playerState, setPlayerState] = useState<PlayerState>(initialState);
   const audioRef = useRef<HTMLAudioElement>(null);
+  
+  const activePair = audioPairs[activePairIndex];
 
-  const handlePlay = (pair: DenoiseAudioPair) => {
-    if (loadingPairId) return;
-
-    if (activePairId === pair.id && audioRef.current && !audioRef.current.paused) {
+  // Reset and pause when the selected audio pair changes
+  useEffect(() => {
+    setPlayerState(initialState);
+    if (audioRef.current) {
         audioRef.current.pause();
-        setActivePairId(null);
-        return;
+        audioRef.current.src = '';
+    }
+  }, [activePairIndex]);
+
+
+  const handlePlay = (type: 'noisy' | 'clean') => {
+    if (!audioRef.current) return;
+
+    // If clicking the same button that is already playing, pause it.
+    if (playerState.isPlaying && playerState.type === type) {
+      audioRef.current.pause();
+      setPlayerState(prev => ({ ...prev, isPlaying: false }));
+      return;
     }
 
-    setLoadingPairId(pair.id);
-    setActivePairId(null);
-
-    // Simulate processing time
-    setTimeout(() => {
-      setActivePairId(pair.id);
-      setLoadingPairId(null);
-    }, 2000); // 2-second loading simulation
+    const url = type === 'noisy' ? activePair.noisyUrl : activePair.cleanUrl;
+    
+    // If switching to a different audio type, load it.
+    if (audioRef.current.src !== url) {
+        setPlayerState(prev => ({ ...prev, isLoading: true, isPlaying: false }));
+        audioRef.current.src = url;
+        audioRef.current.load();
+    } else {
+        // If it's the same audio, just play.
+        audioRef.current.play().catch(console.error);
+        setPlayerState(prev => ({ ...prev, isPlaying: true, type }));
+    }
   };
 
-  useEffect(() => {
-    if (activePairId && audioRef.current) {
-        const activePair = audioPairs.find(p => p.id === activePairId);
-        if (activePair) {
-            audioRef.current.src = activePair.cleanUrl;
-            audioRef.current.play().catch(e => console.error("Playback failed", e));
-        }
+  const handleCanPlay = () => {
+    if (audioRef.current) {
+        audioRef.current.play().catch(console.error);
+        setPlayerState(prev => ({ 
+            ...prev, 
+            isLoading: false, 
+            isPlaying: true, 
+            type: audioRef.current?.src === activePair.noisyUrl ? 'noisy' : 'clean'
+        }));
     }
-  }, [activePairId, audioPairs]);
+  };
 
-  const handleAudioEnd = () => {
-    setActivePairId(null);
-  }
+  const handleTimeUpdate = () => {
+    if (audioRef.current) {
+      const { currentTime, duration } = audioRef.current;
+      setPlayerState(prev => ({
+        ...prev,
+        progress: (currentTime / duration) * 100 || 0,
+        duration: duration || 0
+      }));
+    }
+  };
+  
+  const handleEnded = () => {
+    setPlayerState(prev => ({ ...prev, isPlaying: false, progress: 0, type: null }));
+  };
+
+  const handleSeek = (value: number[]) => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = (value[0] / 100) * audioRef.current.duration;
+    }
+  };
+
+  const formatTime = (time: number) => {
+    if (isNaN(time)) return '00:00';
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  };
 
   return (
-    <div className="space-y-2">
-       <audio ref={audioRef} onEnded={handleAudioEnd} />
-       <div className="border rounded-lg">
-        {audioPairs.map((pair) => (
-            <AudioRow
-            key={pair.id}
-            pair={pair}
-            isPlaying={activePairId === pair.id}
-            isLoading={loadingPairId === pair.id}
-            onPlay={() => handlePlay(pair)}
-            />
-        ))}
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <audio 
+        ref={audioRef}
+        onCanPlay={handleCanPlay}
+        onTimeUpdate={handleTimeUpdate}
+        onLoadedMetadata={() => audioRef.current && setPlayerState(prev => ({ ...prev, duration: audioRef.current!.duration }))}
+        onEnded={handleEnded}
+      />
+      <Card className="md:col-span-1">
+        <CardContent className="p-4">
+          <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+            <ListMusic className="w-5 h-5" /> Audio Segments
+          </h3>
+          <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+            {audioPairs.map((pair, index) => (
+              <button
+                key={pair.id}
+                onClick={() => setActivePairIndex(index)}
+                className={cn(
+                  "w-full text-left p-3 rounded-lg transition-colors text-sm",
+                  index === activePairIndex ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
+                )}
+              >
+                <p className="font-medium">{pair.title}</p>
+              </button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+      <div className="md:col-span-2">
+        <Card>
+          <div className="flex flex-col items-center justify-center p-8 text-center bg-muted/30 rounded-t-lg">
+            <div className="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+              <AudioWaveform className="w-16 h-16 text-primary" />
+            </div>
+            <h2 className="text-2xl font-bold font-headline">{activePair.title}</h2>
+            <p className="text-muted-foreground">Select an audio version to play</p>
+          </div>
+          <CardContent className="p-6 space-y-6">
+            <div className="space-y-2">
+              <Slider value={[playerState.progress]} onValueChange={handleSeek} />
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>{formatTime(audioRef.current?.currentTime ?? 0)}</span>
+                <span>{formatTime(playerState.duration)}</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {/* Noisy Player */}
+              <Button onClick={() => handlePlay('noisy')} disabled={playerState.isLoading && playerState.type !== 'noisy'}>
+                {playerState.isLoading && playerState.type === 'noisy' ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : playerState.isPlaying && playerState.type === 'noisy' ? (
+                  <Pause className="mr-2" />
+                ) : (
+                  <Play className="mr-2" />
+                )}
+                Play Noisy
+              </Button>
+
+              {/* Clean Player */}
+              <Button onClick={() => handlePlay('clean')} disabled={playerState.isLoading && playerState.type !== 'clean'}>
+                 {playerState.isLoading && playerState.type === 'clean' ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : playerState.isPlaying && playerState.type === 'clean' ? (
+                  <Pause className="mr-2" />
+                ) : (
+                  <Play className="mr-2" />
+                )}
+                Play Clean
+              </Button>
+            </div>
+             <div className="text-center">
+                {playerState.type && <Badge variant="secondary">Now Playing: {playerState.type.charAt(0).toUpperCase() + playerState.type.slice(1)}</Badge>}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

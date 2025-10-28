@@ -12,19 +12,9 @@ export default function DenoiseStudioPage() {
     <>
       <PageHeader
         title="Denoise Studio"
-        description="Process noisy audio files and listen to the clean output."
+        description="Select an audio file from the playlist to preview the noisy and clean versions."
       />
-      <Card>
-        <CardHeader>
-          <CardTitle>Audio Preprocessing</CardTitle>
-          <CardDescription>
-            For each noisy audio segment, click "Start Denoising" to simulate the AI-powered denoising process. The cleaned audio will play automatically.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <DenoisePlayer audioPairs={mockDenoiseAudioPairs} />
-        </CardContent>
-      </Card>
+      <DenoisePlayer audioPairs={mockDenoiseAudioPairs} />
     </>
   );
 }
