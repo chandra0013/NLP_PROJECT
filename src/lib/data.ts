@@ -37,7 +37,7 @@ export const flightDataPoints = Array.from({ length: 100 }, (_, i) => ({
 }));
 
 export const mockAudioFiles: AudioFile[] = [
-  { id: 'aud001', title: 'Cockpit Comms - Pre-flight', url: 'https://storage.googleapis.com/studioprod-assets/assets/pre-flight-comms.mp3', duration: '02:45' },
+  { id: 'aud001', title: 'Cockpit Comms - Pre-flight', url: 'https://ik.imagekit.io/fwqphsval/i-can-fly-official-music-video.mp3?updatedAt=1761623635310', duration: '02:45' },
   { id: 'aud002', title: 'Takeoff and Climb - UA248', url: 'https://storage.googleapis.com/studioprod-assets/assets/takeoff-climb.mp3', duration: '05:12' },
   { id: 'aud003', title: 'ATC Handover - Sector 4', url: 'https://storage.googleapis.com/studioprod-assets/assets/atc-handover.mp3', duration: '01:30' },
   { id: 'aud004', title: 'Cabin Announcement - Turbulence', url: 'https://storage.googleapis.com/studioprod-assets/assets/cabin-announcement-turbulence.mp3', duration: '00:55' },
