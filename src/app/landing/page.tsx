@@ -3,10 +3,17 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
+import { FloatingParticles } from '@/components/ui/floating-particles';
 
 export default function LandingPage() {
   return (
     <div className="relative flex flex-col h-screen w-full overflow-hidden">
+      <FloatingParticles
+        className="absolute inset-0 -z-10"
+        quantity={100}
+        color="hsl(var(--primary))"
+        vy={-0.2}
+      />
       <div className="absolute top-0 left-0 w-full h-full">
         <Image
             src="https://ik.imagekit.io/fwqphsval/Gemini_Generated_Image_q0fbgzq0fbgzq0fb.png?updatedAt=1761543030251"
