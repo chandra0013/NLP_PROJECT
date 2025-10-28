@@ -52,3 +52,26 @@ export type DenoiseAudioPair = {
   cleanUrl: string;
   transcript: string;
 };
+
+export type EmotionDataPoint = {
+  time: number;
+  stress: number;
+  frustration: number;
+  focus: number;
+  calm: number;
+};
+
+export type TranscriptSegment = {
+  text: string;
+  stressLevel: 'high' | 'medium' | 'low';
+};
+
+export type EmotionAnalysis = {
+  id: string;
+  recordingId: string;
+  overallStress: number;
+  peakStressTime: number;
+  dominantEmotion: 'Calm' | 'Focused' | 'Frustration' | 'High Stress';
+  timeline: EmotionDataPoint[];
+  transcript: TranscriptSegment[];
+};

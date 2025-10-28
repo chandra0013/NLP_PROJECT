@@ -1,4 +1,4 @@
-import { type Flight, type Recording, type Incident, type Alert, type AudioFile, type DenoiseAudioPair } from './types';
+import { type Flight, type Recording, type Incident, type Alert, type AudioFile, type DenoiseAudioPair, type EmotionAnalysis } from './types';
 
 export const mockFlights: Flight[] = [
   { id: 'FL001', callsign: 'UA248', origin: 'SFO', destination: 'JFK', departureTime: new Date('2024-07-27T10:00:00Z'), arrivalTime: new Date('2024-07-27T18:00:00Z'), status: 'In Flight' },
@@ -123,3 +123,34 @@ export const mockDenoiseAudioPairs: DenoiseAudioPair[] = [
     transcript: 'DESCENDING LEVEL SEVEN ZERO CSA SEVEN THREE TWO THREE'
   },
 ];
+
+
+export const mockEmotionAnalysis: EmotionAnalysis = {
+  id: 'EA001',
+  recordingId: 'REC003',
+  overallStress: 68,
+  peakStressTime: 45,
+  dominantEmotion: 'High Stress',
+  timeline: Array.from({ length: 100 }, (_, i) => {
+    const stress = 30 + Math.sin(i * 0.1) * 20 + (i > 40 && i < 60 ? (i-40)*2 : 0) + Math.random() * 10;
+    return {
+      time: i,
+      stress: stress,
+      frustration: 10 + Math.cos(i * 0.2) * 5 + (i > 50 && i < 70 ? 20 : 0) + Math.random() * 5,
+      focus: 80 - Math.sin(i * 0.1) * 10 - (i > 40 && i < 60 ? 30 : 0) + Math.random() * 10,
+      calm: 70 - stress / 2 + Math.random() * 10,
+    };
+  }),
+  transcript: [
+    { text: 'Mayday, mayday, mayday, Alpha-Alpha-One-Two-One, we have an uncommanded pitch up.', stressLevel: 'high' },
+    { text: 'We are unable to maintain altitude. Requesting immediate assistance.', stressLevel: 'high' },
+    { text: 'Stall warning! Stall warning!', stressLevel: 'high' },
+    { text: 'Okay, push forward on the yoke, push forward!', stressLevel: 'medium' },
+    { text: 'I am pushing, it\'s not responding!', stressLevel: 'high' },
+    { text: 'Trying to disconnect autopilot... it\'s disconnected.', stressLevel: 'medium' },
+    { text: 'Okay, manual control. Let\'s try to recover.', stressLevel: 'low' },
+    { text: 'Airspeed is dropping. Lower the nose.', stressLevel: 'medium' },
+    { text: 'That\'s what I\'m trying to do! Come on!', stressLevel: 'high' },
+    { text: 'Okay, she\'s responding now. We are recovering. Resuming normal flight.', stressLevel: 'low' },
+  ],
+};
