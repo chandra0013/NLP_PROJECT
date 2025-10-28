@@ -1,4 +1,4 @@
-import { type Flight, type Recording, type Incident, type Alert } from './types';
+import { type Flight, type Recording, type Incident, type Alert, type AudioFile } from './types';
 
 export const mockFlights: Flight[] = [
   { id: 'FL001', callsign: 'UA248', origin: 'SFO', destination: 'JFK', departureTime: new Date('2024-07-27T10:00:00Z'), arrivalTime: new Date('2024-07-27T18:00:00Z'), status: 'In Flight' },
@@ -35,3 +35,11 @@ export const flightDataPoints = Array.from({ length: 100 }, (_, i) => ({
   speed: 480 + Math.cos(i * 0.2) * 20 + (Math.random() - 0.5) * 10,
   heading: 270 + Math.sin(i * 0.1) * 15 + (Math.random() - 0.5) * 5,
 }));
+
+export const mockAudioFiles: AudioFile[] = [
+  { id: 'aud001', title: 'Cockpit Comms - Pre-flight', url: 'https://storage.googleapis.com/studioprod-assets/assets/pre-flight-comms.mp3', duration: '02:45' },
+  { id: 'aud002', title: 'Takeoff and Climb - UA248', url: 'https://storage.googleapis.com/studioprod-assets/assets/takeoff-climb.mp3', duration: '05:12' },
+  { id: 'aud003', title: 'ATC Handover - Sector 4', url: 'https://storage.googleapis.com/studioprod-assets/assets/atc-handover.mp3', duration: '01:30' },
+  { id: 'aud004', title: 'Cabin Announcement - Turbulence', url: 'https://storage.googleapis.com/studioprod-assets/assets/cabin-announcement-turbulence.mp3', duration: '00:55' },
+  { id: 'aud005', title: 'Landing Preparations', url: 'https://storage.googleapis.com/studioprod-assets/assets/landing-preparations.mp3', duration: '03:18' },
+];

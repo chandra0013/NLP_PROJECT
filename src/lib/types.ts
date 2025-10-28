@@ -37,3 +37,10 @@ export type Alert = {
   message: string;
   isRead: boolean;
 };
+
+export type AudioFile = {
+  id: string;
+  title: string;
+  url: string;
+  duration: string;
+};
