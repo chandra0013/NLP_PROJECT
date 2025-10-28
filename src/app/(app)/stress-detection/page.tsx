@@ -5,12 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { mockEmotionAnalysis } from "@/lib/data";
 import { AreaChart, Area, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from "recharts";
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
-import { BrainCircuit, Angry, Frown, Smile as SmileIcon, Gauge } from "lucide-react";
+import { BrainCircuit, Angry, Smile as SmileIcon, Gauge } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-export const metadata = {
-  title: "Stress & Emotion Detection | AirScribe CVR Management",
-};
 
 const stressLevelColors = {
     high: "bg-destructive/20 text-destructive-foreground border-destructive",
@@ -127,4 +123,3 @@ export default function StressDetectionPage() {
     </>
   );
 }
-

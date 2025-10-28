@@ -2,12 +2,8 @@
 'use client';
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bar, BarChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, Cell } from "recharts";
+import { Bar, BarChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, Cell, CartesianGrid } from "recharts";
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
-
-export const metadata = {
-  title: "Reports & Analytics | AirScribe CVR Management",
-};
 
 const monthlyRecordingsData = [
     { month: "Jan", recordings: 186, incidents: 2 },
