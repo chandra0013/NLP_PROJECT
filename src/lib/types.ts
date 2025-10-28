@@ -44,3 +44,10 @@ export type AudioFile = {
   url: string;
   duration: string;
 };
+
+export type DenoiseAudioPair = {
+  id: string;
+  title: string;
+  noisyUrl: string;
+  cleanUrl: string;
+};

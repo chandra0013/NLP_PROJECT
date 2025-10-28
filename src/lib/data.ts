@@ -1,4 +1,4 @@
-import { type Flight, type Recording, type Incident, type Alert, type AudioFile } from './types';
+import { type Flight, type Recording, type Incident, type Alert, type AudioFile, type DenoiseAudioPair } from './types';
 
 export const mockFlights: Flight[] = [
   { id: 'FL001', callsign: 'UA248', origin: 'SFO', destination: 'JFK', departureTime: new Date('2024-07-27T10:00:00Z'), arrivalTime: new Date('2024-07-27T18:00:00Z'), status: 'In Flight' },
@@ -42,4 +42,73 @@ export const mockAudioFiles: AudioFile[] = [
   { id: 'aud003', title: 'ATC Handover - Sector 4', url: 'https://storage.googleapis.com/studioprod-assets/assets/atc-handover.mp3', duration: '01:30' },
   { id: 'aud004', title: 'Cabin Announcement - Turbulence', url: 'https://storage.googleapis.com/studioprod-assets/assets/cabin-announcement-turbulence.mp3', duration: '00:55' },
   { id: 'aud005', title: 'Landing Preparations', url: 'https://storage.googleapis.com/studioprod-assets/assets/landing-preparations.mp3', duration: '03:18' },
+];
+
+export const mockDenoiseAudioPairs: DenoiseAudioPair[] = [
+  {
+    id: 'denoise_0',
+    title: 'Audio Segment 0',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_0_seg_0.wav?updatedAt=1761624074165',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_0_seg_0.wav?updatedAt=1761624028495'
+  },
+  {
+    id: 'denoise_1',
+    title: 'Audio Segment 1',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_1_seg_0.wav?updatedAt=1761624076527',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_1_seg_0.wav?updatedAt=1761624043449'
+  },
+  {
+    id: 'denoise_2',
+    title: 'Audio Segment 2',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_2_seg_0.wav?updatedAt=1761624076551',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_2_seg_0.wav?updatedAt=1761624046690'
+  },
+  {
+    id: 'denoise_3',
+    title: 'Audio Segment 3',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_3_seg_0.wav?updatedAt=1761624076167',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_3_seg_0.wav?updatedAt=1761624045209'
+  },
+  {
+    id: 'denoise_4',
+    title: 'Audio Segment 4',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_4_seg_0.wav?updatedAt=1761624076626',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_4_seg_0.wav?updatedAt=1761624046760'
+  },
+  {
+    id: 'denoise_5',
+    title: 'Audio Segment 5',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_5_seg_0.wav?updatedAt=1761624076153',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_5_seg_0.wav?updatedAt=1761624042386'
+  },
+  {
+    id: 'denoise_6',
+    title: 'Audio Segment 6',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_6_seg_0.wav?updatedAt=1761624076539',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_6_seg_0.wav?updatedAt=1761624045390'
+  },
+  {
+    id: 'denoise_7',
+    title: 'Audio Segment 7',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_7_seg_0.wav?updatedAt=1761624076797',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_7_seg_0.wav?updatedAt=1761624047161'
+  },
+  {
+    id: 'denoise_8',
+    title: 'Audio Segment 8',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_8_seg_0.wav?updatedAt=1761624075659',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_8_seg_0.wav?updatedAt=1761624027225'
+  },
+  {
+    id: 'denoise_9',
+    title: 'Audio Segment 9',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_9_seg_0.wav?updatedAt=1761624075491',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_9_seg_0.wav?updatedAt=1761624022377'
+  },
+  {
+    id: 'denoise_10',
+    title: 'Audio Segment 10',
+    noisyUrl: 'https://ik.imagekit.io/fwqphsval/Noisefull/audio_10_seg_0.wav?updatedAt=1761624076003',
+    cleanUrl: 'https://ik.imagekit.io/fwqphsval/Noiseless/audio_10_seg_0.wav?updatedAt=1761624044528'
+  },
 ];

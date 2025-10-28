@@ -19,7 +19,7 @@ const navItems = [
   { href: '/live-monitoring', label: 'Live Monitoring', icon: Mic },
   { href: '/archive', label: 'Archive', icon: Archive },
   { href: '/investigation', label: 'Investigation', icon: FileSearch, isGroup: true },
-  { href: '/audio-playback', label: 'Audio Playback', icon: AudioLines },
+  { href: '/denoise-studio', label: 'Denoise Studio', icon: AudioLines },
   { href: '/reports', label: 'Reports & Analytics', icon: LineChart },
   { href: '/alerts', label: 'Alerts', icon: Bell },
   { href: '/settings', label: 'System Settings', icon: Settings },
