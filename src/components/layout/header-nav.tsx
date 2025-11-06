@@ -13,6 +13,7 @@ import {
   Settings,
   AudioLines,
   Smile,
+  Database,
 } from 'lucide-react';
 
 const navItems = [
@@ -23,6 +24,7 @@ const navItems = [
   { href: '/stress-detection', label: 'Stress Detection', icon: Smile },
   { href: '/reports', label: 'Reports', icon: LineChart },
   { href: '/alerts', label: 'Alerts', icon: Bell },
+  { href: '/dataset', label: 'Dataset', icon: Database },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
