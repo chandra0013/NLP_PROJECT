@@ -1,10 +1,10 @@
 import { type Flight, type Recording, type Incident, type Alert, type AudioFile, type DenoiseAudioPair, type EmotionAnalysis } from './types';
 
 export const mockFlights: Flight[] = [
-  { id: 'FL001', callsign: 'UA248', origin: 'SFO', destination: 'JFK', departureTime: new Date('2024-07-27T10:00:00Z'), arrivalTime: new Date('2024-07-27T18:00:00Z'), status: 'In Flight' },
-  { id: 'FL002', callsign: 'DL589', origin: 'LAX', destination: 'ORD', departureTime: new Date('2024-07-27T11:30:00Z'), arrivalTime: new Date('2024-07-27T17:30:00Z'), status: 'In Flight' },
-  { id: 'FL003', callsign: 'AA121', origin: 'DFW', destination: 'MIA', departureTime: new Date('2024-07-27T09:15:00Z'), arrivalTime: new Date('2024-07-27T12:45:00Z'), status: 'Landed' },
-  { id: 'FL004', callsign: 'SW45', origin: 'LHR', destination: 'DXB', departureTime: new Date('2024-07-27T14:00:00Z'), arrivalTime: new Date('2024-07-27T22:00:00Z'), status: 'On Time' },
+  { id: 'FL001', callsign: 'UA248', origin: 'SFO', destination: 'JFK', departureTime: new Date('2024-07-27T10:00:00Z'), arrivalTime: new Date('2024-07-27T18:00:00Z'), status: 'In Flight', position: { lat: 39.8, lng: -105.2 } },
+  { id: 'FL002', callsign: 'DL589', origin: 'LAX', destination: 'ORD', departureTime: new Date('2024-07-27T11:30:00Z'), arrivalTime: new Date('2024-07-27T17:30:00Z'), status: 'In Flight', position: { lat: 34.0, lng: -95.0 } },
+  { id: 'FL003', callsign: 'LH491', origin: 'FRA', destination: 'SEA', departureTime: new Date('2024-07-27T12:15:00Z'), arrivalTime: new Date('2024-07-27T23:45:00Z'), status: 'In Flight', position: { lat: 55.5, lng: -25.8 } },
+  { id: 'FL004', callsign: 'EK202', origin: 'DXB', destination: 'JFK', departureTime: new Date('2024-07-27T08:00:00Z'), arrivalTime: new Date('2024-07-27T21:00:00Z'), status: 'In Flight', position: { lat: 48.0, lng: 25.0 } },
 ];
 
 export const mockRecordings: Recording[] = [

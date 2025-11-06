@@ -3,18 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Plane, AlertTriangle, FileCheck2, Server } from "lucide-react";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { mockRecordings } from "@/lib/data";
 import { format } from 'date-fns';
+import { LiveFlightMap } from "@/components/dashboard/live-flight-map";
 
 export const metadata = {
   title: "Dashboard | AirScribe CVR Management",
 };
 
 export default function DashboardPage() {
-  const mapImage = PlaceHolderImages.find(img => img.id === 'flight-tracker-map');
-
   return (
     <>
       <PageHeader
@@ -71,16 +68,7 @@ export default function DashboardPage() {
             <CardTitle>Live Flight Tracker</CardTitle>
           </CardHeader>
           <CardContent>
-            {mapImage && (
-              <Image
-                src={mapImage.imageUrl}
-                alt={mapImage.description}
-                width={1200}
-                height={600}
-                data-ai-hint={mapImage.imageHint}
-                className="rounded-lg aspect-video object-cover"
-              />
-            )}
+             <LiveFlightMap />
           </CardContent>
         </Card>
         <Card className="md:col-span-2">

@@ -6,6 +6,7 @@ export type Flight = {
   departureTime: Date;
   arrivalTime: Date;
   status: 'On Time' | 'Delayed' | 'In Flight' | 'Landed';
+  position: { lat: number; lng: number };
 };
 
 export type Recording = {
