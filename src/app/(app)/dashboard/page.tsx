@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { Plane, AlertTriangle, FileCheck2, Server } from "lucide-react";
 import { mockRecordings } from "@/lib/data";
 import { format } from 'date-fns';
-import { LiveFlightMap } from "@/components/dashboard/live-flight-map";
 
 export const metadata = {
   title: "Dashboard | AirScribe CVR Management",
@@ -62,16 +61,8 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-6 mt-6 md:grid-cols-5">
-        <Card className="md:col-span-3">
-          <CardHeader>
-            <CardTitle>Live Flight Tracker</CardTitle>
-          </CardHeader>
-          <CardContent>
-             <LiveFlightMap />
-          </CardContent>
-        </Card>
-        <Card className="md:col-span-2">
+      <div className="grid gap-6 mt-6">
+        <Card>
           <CardHeader>
             <CardTitle>Recent Recordings</CardTitle>
           </CardHeader>
@@ -85,7 +76,7 @@ export default function DashboardPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockRecordings.slice(0, 5).map(rec => (
+                {mockRecordings.map(rec => (
                   <TableRow key={rec.id}>
                     <TableCell className="font-medium">{rec.callsign}</TableCell>
                     <TableCell>{format(rec.date, 'PPpp')}</TableCell>
